@@ -31,6 +31,7 @@ def write_to_file(data):
 def load_file(keep):  # define function to load the file on startup
     if not os.path.exists(db_file):
         return
+    
     with open(db_file, "r") as f:
         for line in f:
             line = line.strip()
@@ -61,17 +62,16 @@ def main():
             value = parts[2]
             write_to_file(f"SET {key} {value}")  # keeps track of set commands in file to store across restarts.
             keep.set_value(key, value)
-            print(f"Set {key} to {value}")
+            print(value, flush=True)
 
         elif parts[0] == "GET" and len(parts) == 2:
             key = parts[1]
             value = keep.get_value(key)
             if value is not None:
-                print(f"{key} = {value}")
-            else:
-                print("NOT FOUND")
+                print(value, flush=True)
+
         else:
-            print("INVALID COMMAND")
+            print("INVALID COMMAND", flush=True)
 
 
 if __name__ == "__main__":    
